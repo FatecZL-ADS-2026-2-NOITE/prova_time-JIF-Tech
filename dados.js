@@ -1,5 +1,5 @@
 const EXPOSICOES = [
- {
+  {
     id: 1,
     nome: { pt: "Exposição principal", en: "Main Exhibition", zh: "主展览" },
     tipo: "longa", situacao: "ativa",
@@ -20,7 +20,7 @@ const EXPOSICOES = [
       zh: "沿着移民和铁路开辟的道路追溯足球的历史，它们促成了俱乐部、城市和身份认同的形成。"
     },
     imagem: "img/exposicao2.jpg"
-  } ,
+  },
   {
     id: 3,
     nome: { pt: "CONTRA-ATAQUE! As Mulheres do Futebol", en: "COUNTERATTACK! Women in Football", zh: "反击！足球场上的女性" },
@@ -30,5 +30,149 @@ const EXPOSICOES = [
       en: "Traveling exhibition about the presence and struggles of women in football.",
       zh: "关于女性在足球中的存在与抗争的巡回展览。"
     },
-    imagem: "img/exposicao3.jpg" 
+    imagem: "img/exposicao3.jpg"
+  },
+  {
+    id: 4,
+    nome: { pt: "Amarelinha", en: "Amarelinha (The Yellow Shirt)", zh: "Amarelinha（黄色球衣）" },
+    tipo: "temporaria", situacao: "ativa",
+    descricao: {
+      pt: "Conta a origem da camisa amarela da Seleção Brasileira, que nem sempre vestiu amarelo.",
+      en: "Tells the origin of the Brazilian national team's yellow shirt, since the team did not always wear yellow.",
+      zh: "讲述巴西国家队黄色球衣的由来，而巴西队并非一直穿黄色球衣。"
+    },
+    imagem: "img/exposicao4.jpg"
+  },
+  {
+    id: 5,
+    nome: { pt: "Os Reis do Futebol: o Club Athletico Paulistano na Europa em 1925", en: "The Kings of Football: Club Athletico Paulistano in Europe in 1925", zh: "足球之王：1925年保利斯塔诺竞技俱乐部在欧洲" },
+    tipo: "temporaria", situacao: "encerrada",
+    descricao: {
+      pt: "Conta a excursão do Club Athletico Paulistano pela Europa em 1925.",
+      en: "Tells the story of Club Athletico Paulistano's tour of Europe in 1925.",
+      zh: "讲述保利斯塔诺竞技俱乐部1925年欧洲巡回之旅的故事。"
+    },
+    imagem: "img/exposicao5.jpg"
+  },
+  {
+    id: 6,
+    nome: { pt: "Vozes da Várzea", en: "Voices of the Várzea", zh: "草根足球之声" },
+    tipo: "temporaria", situacao: "encerrada",
+    descricao: {
+      pt: "Exposição sobre o futebol de várzea e as pessoas que fazem essa história.",
+      en: "Exhibition about grassroots 'várzea' football and the people who make its history.",
+      zh: "关于“várzea”草根足球及其参与者的展览。"
+    },
+    imagem: "img/exposicao6.jpg"
+  },
+  {
+    id: 7,
+    nome: { pt: "Rainhas de Copas", en: "Queens of the Cups", zh: "世界杯女王" },
+    tipo: "temporaria", situacao: "encerrada",
+    descricao: {
+      pt: "Exposição sobre as mulheres e a Copa do Mundo de futebol feminino.",
+      en: "Exhibition about women and the Women's World Cup.",
+      zh: "关于女性与女足世界杯的展览。"
+    },
+    imagem: "img/exposicao7.jpg"
+  },
+  {
+    id: 8,
+    nome: { pt: "Pelé 80 – O Rei do Futebol", en: "Pelé 80 – The King of Football", zh: "贝利80岁：足球之王" },
+    tipo: "temporaria", situacao: "encerrada",
+    descricao: {
+      pt: "Homenageia os 80 anos de Pelé, o Rei do Futebol.",
+      en: "Honors the 80th birthday of Pelé, the King of Football.",
+      zh: "纪念“足球之王”贝利80岁诞辰。"
+    },
+    imagem: "img/exposicao8.jpg"
+  },
+  {
+    id: 9,
+    nome: { pt: "22 em Campo", en: "22 on the Pitch", zh: "场上的22人" },
+    tipo: "temporaria", situacao: "encerrada",
+    descricao: {
+      pt: "Aproxima o futebol e o Modernismo brasileiro.",
+      en: "Brings football and Brazilian Modernism together.",
+      zh: "将足球与巴西现代主义联系起来。"
+    },
+    imagem: "img/exposicao9.jpg"
+  },
+  {
+    id: 10,
+    nome: { pt: "Futebol de brincar, futebol de colecionar", en: "Playing Football, Collecting Football", zh: "玩足球，收藏足球" },
+    tipo: "online", situacao: "ativa",
+    descricao: {
+      pt: "Mergulha na memória afetiva dos brinquedos ligados ao futebol.",
+      en: "Dives into the emotional memories of football-related toys.",
+      zh: "深入探索与足球相关玩具的情感记忆。"
+    },
+    imagem: "img/exposicao10.jpg"
+  },
+  {
+    id: 11,
+    nome: { pt: "Pacaembu, o estádio monumento", en: "Pacaembu, the Monument Stadium", zh: "帕卡恩布，纪念碑式体育场" },
+    tipo: "online", situacao: "ativa",
+    descricao: {
+      pt: "Conta a história da construção do estádio do Pacaembu, numa São Paulo bem diferente da atual.",
+      en: "Tells the story of how Pacaembu Stadium was built in a São Paulo very different from today's.",
+      zh: "讲述帕卡恩布体育场在与今天截然不同的圣保罗建成的故事。"
+    },
+    imagem: "img/exposicao11.jpg"
+  },
+  {
+    id: 12,
+    nome: { pt: "Chuteiras: a evolução do futebol na ponta dos pés", en: "Football Boots: The Evolution of the Game", zh: "足球鞋：足球运动的演变" },
+    tipo: "online", situacao: "ativa",
+    descricao: {
+      pt: "Mostra a evolução das chuteiras, das mais antigas às mais modernas.",
+      en: "Shows how football boots evolved, from the oldest to the most modern.",
+      zh: "展示足球鞋从最早到最新的演变。"
+    },
+    imagem: "img/exposicao12.jpg"
+  },
+  {
+    id: 13,
+    nome: { pt: "Primeiro Mundial de Mulheres na China", en: "First Women's World Cup in China", zh: "中国首届女子世界杯" },
+    tipo: "online", situacao: "ativa",
+    descricao: {
+      pt: "Conta a primeira participação da Seleção Brasileira feminina em um Mundial, na China, em 1988.",
+      en: "Tells the story of the Brazilian women's national team's first World Cup, in China in 1988.",
+      zh: "讲述巴西女子国家队1988年在中国首次参加世界杯的故事。"
+    },
+    imagem: "img/exposicao13.jpg"
+  },
+  {
+    id: 14,
+    nome: { pt: "Memórias da Copa de 1970", en: "Memories of the 1970 World Cup", zh: "1970年世界杯的回忆" },
+    tipo: "online", situacao: "ativa",
+    descricao: {
+      pt: "Lembra o apoio da torcida mexicana à Seleção Brasileira na Copa de 1970.",
+      en: "Recalls the Mexican fans' support for the Brazilian team at the 1970 World Cup.",
+      zh: "回顾墨西哥球迷在1970年世界杯上对巴西队的支持。"
+    },
+    imagem: "img/exposicao14.jpg"
+  },
+  {
+    id: 15,
+    nome: { pt: "1982: os 40 anos da Seleção dos sonhos", en: "1982: 40 Years of the Dream Team", zh: "1982年：梦之队40周年" },
+    tipo: "online", situacao: "ativa",
+    descricao: {
+      pt: "Relembra a Seleção Brasileira de 1982, que marcou o futebol nacional mesmo com a derrota para a Itália.",
+      en: "Recalls the 1982 Brazilian team, which left its mark on national football despite losing to Italy.",
+      zh: "回顾1982年的巴西国家队，尽管输给意大利，它仍在国家足球史上留下印记。"
+    },
+    imagem: "img/exposicao15.jpg"
+  },
+  {
+    id: 16,
+    nome: { pt: "Lea Campos, a primeira árbitra", en: "Lea Campos, the First Female Referee", zh: "莉娅·坎波斯，首位女裁判" },
+    tipo: "online", situacao: "ativa",
+    descricao: {
+      pt: "Conta a história de Lea Campos, que enfrentou proibições e preconceito até se tornar a primeira mulher árbitra de futebol.",
+      en: "Tells the story of Lea Campos, who faced bans and prejudice to become the first woman football referee.",
+      zh: "讲述莉娅·坎波斯冲破禁令与偏见、成为首位女足球裁判的故事。"
+    },
+    imagem: "img/exposicao16.jpg"
+  }
 ];
