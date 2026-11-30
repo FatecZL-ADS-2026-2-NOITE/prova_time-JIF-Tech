@@ -4,31 +4,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guia de Pontos Turísticos de Mogi das Cruzes</title>
+    <title>Guia Cultural e Exposições</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    
+    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
     <header>
-        <h1>Guia de Pontos Turísticos de Mogi das Cruzes</h1>
+        <div class="header-container">
+            <h1 id="titulo-site">Guia Cultural e Exposições</h1>
+            <nav aria-label="Seletor de idiomas" class="seletor-idiomas">
+                <button type="button" class="btn-idioma ativo" data-lang="pt" aria-pressed="true">PT</button>
+                <button type="button" class="btn-idioma" data-lang="en" aria-pressed="false">EN</button>
+                <button type="button" class="btn-idioma" data-lang="zh" aria-pressed="false">中文</button>
+            </nav>
+        </div>
     </header>
 
-    <main>
-        <section aria-label="Busca e filtros">
+    <main id="conteudo-principal">
+        <section aria-label="Busca e filtros" class="painel-filtros">
             <div>
                 <label id="lbl-busca" for="campo-busca">Buscar por nome</label>
-                <input type="search" id="campo-busca" name="busca" placeholder="Ex.: Parque da cidade" autocomplete="off">
+                <input type="search" id="campo-busca" name="busca" placeholder="Ex.: Exposição principal" autocomplete="off">
             </div>
 
             <div>
-                <label for="filtro-categoria">Categoria</label>
+                <label id="lbl-categoria" for="filtro-categoria">Tema / Categoria</label>
                 <select id="filtro-categoria" name="categoria">
-                    <option value="Todas">Todas</option>
-                    <option value="Parque">Parque</option>
-                    <option value="Igreja">Igreja</option>
-                    <option value="Museu">Museu</option>
-                    <option value="Mirante">Mirante</option>
+                    <!-- Preenchido dinamicamente via script.js a partir do dados.js -->
                 </select>
             </div>
 
@@ -36,10 +40,25 @@
         </section>
 
         <section aria-label="Resultados">
-            <section id="detalhe" aria-label="Detalhe do ponto" hidden></section>
+            <section id="detalhe" aria-label="Detalhe do item" hidden></section>
             <p id="contador" aria-live="polite"></p>
-            <p id="msg-vazia" hidden>Nenhum ponto turístico encontrado. Tente outro nome ou mude os filtros.</p>
+            <p id="msg-vazia" role="status" hidden>Nenhum resultado encontrado. Tente outro nome ou mude os filtros.</p>
             <div id="lista"></div>
+        </section>
+
+        <section id="secao-faq" aria-labelledby="titulo-faq" class="painel-faq">
+            <h2 id="titulo-faq">Assistente de Perguntas Frequentes (FAQ)</h2>
+            <p id="subtitulo-faq" class="faq-instrucao">Selecione um tópico abaixo (use Tab, Enter para abrir e Esc para fechar):</p>
+            
+            <div class="faq-botoes" role="group" aria-label="Tópicos de perguntas frequentes">
+                <button type="button" class="btn-faq" data-faq="horario" aria-expanded="false" aria-controls="faq-resposta">Horário</button>
+                <button type="button" class="btn-faq" data-faq="ingresso" aria-expanded="false" aria-controls="faq-resposta">Ingresso</button>
+                <button type="button" class="btn-faq" data-faq="gratuidades" aria-expanded="false" aria-controls="faq-resposta">Gratuidades</button>
+                <button type="button" class="btn-faq" data-faq="endereco" aria-expanded="false" aria-controls="faq-resposta">Endereço</button>
+                <button type="button" class="btn-faq" data-faq="acessibilidade" aria-expanded="false" aria-controls="faq-resposta">Acessibilidade</button>
+            </div>
+
+            <div id="faq-resposta" class="faq-caixa-resposta" aria-live="polite" hidden></div>
         </section>
     </main>
 
@@ -50,6 +69,6 @@
 
     <script src="dados.js"></script>
     <script src="script.js"></script>
-
 </body>
+
 </html>
