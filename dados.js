@@ -20,5 +20,15 @@ const EXPOSICOES = [
       zh: "沿着移民和铁路开辟的道路追溯足球的历史，它们促成了俱乐部、城市和身份认同的形成。"
     },
     imagem: "img/exposicao2.jpg"
-  }
+  } ,
+  {
+    id: 3,
+    nome: { pt: "CONTRA-ATAQUE! As Mulheres do Futebol", en: "COUNTERATTACK! Women in Football", zh: "反击！足球场上的女性" },
+    tipo: "itinerante", situacao: "encerrada",
+    descricao: {
+      pt: "Exposição itinerante sobre a presença e a luta das mulheres no futebol.",
+      en: "Traveling exhibition about the presence and struggles of women in football.",
+      zh: "关于女性在足球中的存在与抗争的巡回展览。"
+    },
+    imagem: "img/exposicao3.jpg" 
 ];
