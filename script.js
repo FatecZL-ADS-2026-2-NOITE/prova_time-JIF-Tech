@@ -1,6 +1,6 @@
 const campoBusca = document.querySelector("#campo-busca");
 const filtroCategoria = document.querySelector("#filtro-categoria");
-const botaoGratuitos = document.querySelector("#btn-gratuitos");
+const botaoAtivas = document.querySelector("#btn-gratuitos");
 const contador = document.querySelector("#contador");
 const lista = document.querySelector("#lista");
 const mensagemVazia = document.querySelector("#msg-vazia");
@@ -13,107 +13,81 @@ let idiomaAtual = "pt";
 let itemDetalheAtual = null;
 let faqAtivoAtual = null;
 
-
-
-// Função t(): traduz textos da interface estática
+// t(): textos da interface (idiomas.js)
 function t(chave) {
   return (TEXTOS_UI[idiomaAtual] && TEXTOS_UI[idiomaAtual][chave]) || TEXTOS_UI.pt[chave] || chave;
 }
 
-// Função tr(): traduz campos multilíngues ({ pt, en, zh }) ou retorna string simples
+// tr(): campos { pt, en, zh } do dados.js
 function tr(valor) {
   if (!valor) return "";
   if (typeof valor === "object") {
-    return valor[idiomaAtual] || valor.pt || Object.values(valor)[0] || "";
+    return valor[idiomaAtual] || valor.pt || "";
   }
   return valor;
 }
 
-// Traduz o nome do tema/categoria mantendo o value original do array
-function traduzirTema(temaRaw) {
-  const mapaTemas = TEXTOS_UI[idiomaAtual] && TEXTOS_UI[idiomaAtual].temas;
-  if (mapaTemas && mapaTemas[temaRaw]) {
-    return mapaTemas[temaRaw];
-  }
-  return temaRaw;
+function traduzirTema(tipo) {
+  const mapa = TEXTOS_UI[idiomaAtual] && TEXTOS_UI[idiomaAtual].temas;
+  return (mapa && mapa[tipo]) || tipo;
 }
 
-// Obtém o array principal independentemente de se chamar EXPOSICOES ou PONTOS
 function obterListaDados() {
-  if (typeof EXPOSICOES !== "undefined" && Array.isArray(EXPOSICOES)) {
-    return EXPOSICOES;
-  }
-  if (typeof PONTOS !== "undefined" && Array.isArray(PONTOS)) {
-    return PONTOS;
-  }
-  return [];
+  return typeof EXPOSICOES !== "undefined" && Array.isArray(EXPOSICOES) ? EXPOSICOES : [];
 }
 
-// Normaliza cada item para aceitar tanto o formato EXPOSICOES quanto PONTOS
 function normalizarItem(item) {
   return {
     id: item.id,
     nome: tr(item.nome),
-    tema: item.tipo || item.categoria || "Geral",
+    tema: item.tipo || "",
     descricao: tr(item.descricao),
     imagem: item.imagem || "img/placeholder.jpg",
     situacao: item.situacao || "ativa"
   };
 }
 
-// Gera as opções do filtro dinamicamente a partir do array em dados.js
+// Opções do filtro geradas a partir do array
 function popularFiltroTemas() {
-  const valorSelecionadoAntes = filtroCategoria.value;
-  const dados = obterListaDados();
-
-  const temasUnicos = [];
-  dados.forEach(function (item) {
-    const tema = item.tipo || item.categoria;
-    if (tema && !temasUnicos.includes(tema)) {
-      temasUnicos.push(tema);
-    }
+  const valorAntes = filtroCategoria.value;
+  const tipos = [];
+  obterListaDados().forEach(function (item) {
+    if (item.tipo && !tipos.includes(item.tipo)) tipos.push(item.tipo);
   });
 
   filtroCategoria.innerHTML = "";
-
   const optTodas = document.createElement("option");
   optTodas.value = "Todas";
   optTodas.textContent = t("todasCategorias");
   filtroCategoria.appendChild(optTodas);
 
-  temasUnicos.forEach(function (tema) {
+  tipos.forEach(function (tipo) {
     const opt = document.createElement("option");
-    opt.value = tema;
-    opt.textContent = traduzirTema(tema);
+    opt.value = tipo;
+    opt.textContent = traduzirTema(tipo);
     filtroCategoria.appendChild(opt);
   });
 
-  if (valorSelecionadoAntes && (valorSelecionadoAntes === "Todas" || temasUnicos.includes(valorSelecionadoAntes))) {
-    filtroCategoria.value = valorSelecionadoAntes;
-  } else {
-    filtroCategoria.value = "Todas";
-  }
+  filtroCategoria.value = tipos.includes(valorAntes) ? valorAntes : "Todas";
 }
 
-function somenteGratuitosLigado() {
-  return botaoGratuitos.classList.contains("ativo");
+function somenteAtivasLigado() {
+  return botaoAtivas.classList.contains("ativo");
 }
 
 function filtrarPontos() {
   const texto = campoBusca.value.toLowerCase().trim();
   const categoria = filtroCategoria.value;
-  const soAtivas = somenteGratuitosLigado();
+  const soAtivas = somenteAtivasLigado();
 
   return obterListaDados().filter(function (itemBruto) {
     const item = normalizarItem(itemBruto);
     const passaNaBusca =
       item.nome.toLowerCase().includes(texto) ||
       item.descricao.toLowerCase().includes(texto);
-    const passaNaCategoria =
-      categoria === "Todas" || categoria === "" || item.tema === categoria;
+    const passaNoTipo = categoria === "Todas" || categoria === "" || item.tema === categoria;
     const passaNaSituacao = !soAtivas || item.situacao === "ativa";
-
-    return passaNaBusca && passaNaCategoria && passaNaSituacao;
+    return passaNaBusca && passaNoTipo && passaNaSituacao;
   });
 }
 
@@ -122,7 +96,6 @@ function criarCartao(itemBruto) {
   const cartao = document.createElement("article");
   cartao.className = "cartao";
   cartao.setAttribute("tabindex", "0");
-  cartao.setAttribute("role", "button");
   cartao.setAttribute("aria-label", item.nome + " - " + traduzirTema(item.tema));
 
   cartao.innerHTML =
@@ -136,21 +109,19 @@ function criarCartao(itemBruto) {
   cartao.addEventListener("click", function () {
     mostrarDetalhe(itemBruto);
   });
-
   cartao.addEventListener("keydown", function (e) {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       mostrarDetalhe(itemBruto);
     }
   });
-
   return cartao;
 }
 
 function mostrarDetalhe(itemBruto) {
   itemDetalheAtual = itemBruto;
   const item = normalizarItem(itemBruto);
-  
+
   detalhe.innerHTML =
     '<img class="detalhe-img" src="' + item.imagem + '" alt="' + item.nome + '">' +
     '<h2>' + item.nome + '</h2>' +
@@ -158,7 +129,7 @@ function mostrarDetalhe(itemBruto) {
     '<p><strong>' + t("situacaoLabel") + '</strong> ' + t("situacao_" + item.situacao) + '</p>' +
     '<p>' + item.descricao + '</p>' +
     '<button id="btn-voltar" type="button">' + t("btnVoltar") + '</button>';
-  
+
   const btnVoltar = document.querySelector("#btn-voltar");
   btnVoltar.addEventListener("click", fecharDetalhe);
 
@@ -176,13 +147,36 @@ function fecharDetalhe() {
   contador.hidden = false;
 }
 
+// Bloco fixo com horário, ingresso e gratuidades (RF01)
+function renderizarBlocoVisita() {
+  const alvo = document.querySelector("#lista-visita");
+  if (!alvo) return;
+  document.querySelector("#titulo-visita").textContent = t("tituloVisita");
+  const rotulos = t("faqBotoes");
+  alvo.innerHTML = "";
+  ["horario", "ingresso", "gratuidade"].forEach(function (chave) {
+    const info = DADOS_FAQ[chave][idiomaAtual] || DADOS_FAQ[chave].pt;
+    const li = document.createElement("li");
+    const rotulo = document.createElement("strong");
+    rotulo.textContent = rotulos[chave] + ": ";
+    li.appendChild(rotulo);
+    li.appendChild(document.createTextNode(info.texto));
+    alvo.appendChild(li);
+  });
+}
+
 function atualizarTextosEstaticos() {
   document.documentElement.lang = idiomaAtual === "zh" ? "zh-CN" : idiomaAtual === "en" ? "en" : "pt-BR";
   document.querySelector("#titulo-site").textContent = t("tituloSite");
+  document.querySelector("#nav-vitrine").textContent = t("navVitrine");
+  document.querySelector("#nav-como").textContent = t("navComoFizemos");
+  document.querySelectorAll("nav a").forEach(function (a) {
+    a.setAttribute("href", a.getAttribute("href").split("?")[0] + "?lang=" + idiomaAtual);
+  });
   document.querySelector("#lbl-busca").textContent = t("lblBusca");
   campoBusca.placeholder = t("placeholderBusca");
   document.querySelector("#lbl-categoria").textContent = t("lblCategoria");
-  botaoGratuitos.textContent = t("btnGratuitos");
+  botaoAtivas.textContent = t("btnGratuitos");
   mensagemVazia.textContent = t("msgVazia");
   document.querySelector("#titulo-faq").textContent = t("tituloFaq");
   document.querySelector("#subtitulo-faq").textContent = t("subtituloFaq");
@@ -190,10 +184,9 @@ function atualizarTextosEstaticos() {
   const labelsFaq = t("faqBotoes");
   botoesFaq.forEach(function (btn) {
     const chave = btn.getAttribute("data-faq");
-    if (labelsFaq[chave]) {
-      btn.textContent = labelsFaq[chave];
-    }
+    if (labelsFaq[chave]) btn.textContent = labelsFaq[chave];
   });
+  renderizarBlocoVisita();
 }
 
 function renderizarFaq(chave) {
@@ -207,10 +200,8 @@ function renderizarFaq(chave) {
   }
 
   const info = DADOS_FAQ[chave][idiomaAtual] || DADOS_FAQ[chave].pt;
-
   botoesFaq.forEach(function (b) {
-    const ativo = b.getAttribute("data-faq") === chave;
-    b.setAttribute("aria-expanded", ativo ? "true" : "false");
+    b.setAttribute("aria-expanded", b.getAttribute("data-faq") === chave ? "true" : "false");
   });
 
   faqResposta.innerHTML =
@@ -220,25 +211,19 @@ function renderizarFaq(chave) {
 }
 
 function atualizarTela(manterDetalhe) {
-  if (!manterDetalhe) {
-    fecharDetalhe();
-  }
+  if (!manterDetalhe) fecharDetalhe();
 
-  const pontos = filtrarPontos();
-
+  const itens = filtrarPontos();
   lista.innerHTML = "";
-  pontos.forEach(function (ponto) {
-    lista.appendChild(criarCartao(ponto));
+  itens.forEach(function (item) {
+    lista.appendChild(criarCartao(item));
   });
 
   contador.textContent =
-    pontos.length + " " + (pontos.length === 1 ? t("resultadoSingular") : t("resultadoPlural"));
+    itens.length + " " + (itens.length === 1 ? t("resultadoSingular") : t("resultadoPlural"));
+  mensagemVazia.hidden = itens.length !== 0;
 
-  mensagemVazia.hidden = pontos.length !== 0;
-
-  if (manterDetalhe && itemDetalheAtual) {
-    mostrarDetalhe(itemDetalheAtual);
-  }
+  if (manterDetalhe && itemDetalheAtual) mostrarDetalhe(itemDetalheAtual);
 }
 
 // Troca de idioma sem recarregar a página
@@ -246,18 +231,15 @@ function mudarIdioma(novoIdioma) {
   idiomaAtual = novoIdioma;
 
   botoesIdioma.forEach(function (btn) {
-    const isAtual = btn.getAttribute("data-lang") === novoIdioma;
-    btn.classList.toggle("ativo", isAtual);
-    btn.setAttribute("aria-pressed", isAtual ? "true" : "false");
+    const atual = btn.getAttribute("data-lang") === novoIdioma;
+    btn.classList.toggle("ativo", atual);
+    btn.setAttribute("aria-pressed", atual ? "true" : "false");
   });
 
   atualizarTextosEstaticos();
   popularFiltroTemas();
   atualizarTela(Boolean(itemDetalheAtual));
-
-  if (faqAtivoAtual) {
-    renderizarFaq(faqAtivoAtual);
-  }
+  if (faqAtivoAtual) renderizarFaq(faqAtivoAtual);
 }
 
 // Eventos
@@ -269,9 +251,9 @@ filtroCategoria.addEventListener("change", function () {
   atualizarTela(false);
 });
 
-botaoGratuitos.addEventListener("click", function () {
-  botaoGratuitos.classList.toggle("ativo");
-  botaoGratuitos.setAttribute("aria-pressed", somenteGratuitosLigado());
+botaoAtivas.addEventListener("click", function () {
+  botaoAtivas.classList.toggle("ativo");
+  botaoAtivas.setAttribute("aria-pressed", String(somenteAtivasLigado()));
   atualizarTela(false);
 });
 
@@ -281,34 +263,28 @@ botoesIdioma.forEach(function (btn) {
   });
 });
 
-// FAQ acessível por clique, Enter e Esc
+// FAQ: clique abre e fecha, Esc fecha
 botoesFaq.forEach(function (btn) {
   btn.addEventListener("click", function () {
     const chave = btn.getAttribute("data-faq");
-    if (faqAtivoAtual === chave) {
-      faqAtivoAtual = null;
-      renderizarFaq(null);
-    } else {
-      faqAtivoAtual = chave;
-      renderizarFaq(chave);
-    }
+    faqAtivoAtual = faqAtivoAtual === chave ? null : chave;
+    renderizarFaq(faqAtivoAtual);
   });
 });
 
 document.addEventListener("keydown", function (e) {
-  if (e.key === "Escape") {
-    if (faqAtivoAtual) {
-      const btnAnterior = document.querySelector('.btn-faq[data-faq="' + faqAtivoAtual + '"]');
-      faqAtivoAtual = null;
-      renderizarFaq(null);
-      if (btnAnterior) btnAnterior.focus();
-    } else if (itemDetalheAtual) {
-      fecharDetalhe();
-    }
+  if (e.key !== "Escape") return;
+  if (faqAtivoAtual) {
+    const anterior = document.querySelector('.btn-faq[data-faq="' + faqAtivoAtual + '"]');
+    faqAtivoAtual = null;
+    renderizarFaq(null);
+    if (anterior) anterior.focus();
+  } else if (itemDetalheAtual) {
+    fecharDetalhe();
   }
 });
 
-// Inicialização
+// Inicialização: idioma vindo da URL (?lang=en) ou português
 const langUrl = new URLSearchParams(location.search).get("lang");
 if (["pt", "en", "zh"].includes(langUrl)) idiomaAtual = langUrl;
 mudarIdioma(idiomaAtual);
