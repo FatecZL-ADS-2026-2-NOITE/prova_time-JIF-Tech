@@ -1,72 +1,62 @@
-const TEXTOS = {
+const TEXTOS_UI = {
   pt: {
-    titulo: "Vitrine do Museu do Futebol",
-    busca: "Buscar exposição...",
-    vazio: "Nenhuma exposição encontrada",
-    todos: "Todos os tipos",
-    detalhes: "Ver detalhes",
-    voltar: "Voltar",
-    faq: "Perguntas frequentes",
-    resultados: "resultados",
-    tipo_longa: "Longa duração",
-    tipo_itinerante: "Itinerante",
-    tipo_online: "Online",
-    tipo_temporaria: "Temporária",
+    tituloSite: "Vitrine do Museu do Futebol",
+    lblBusca: "Buscar exposição",
+    placeholderBusca: "Digite o nome da exposição...",
+    lblCategoria: "Tipo de exposição",
+    todasCategorias: "Todos os tipos",
+    btnGratuitos: "Somente em exibição",
+    msgVazia: "Nenhuma exposição encontrada",
+    temaLabel: "Tipo:",
+    situacaoLabel: "Situação:",
+    btnVoltar: "Voltar",
+    resultadoSingular: "resultado",
+    resultadoPlural: "resultados",
+    tituloFaq: "Perguntas frequentes",
+    subtituloFaq: "Escolha uma pergunta para ver a resposta.",
+    faqBotoes: { horario: "Horário", ingresso: "Ingresso", gratuidade: "Gratuidades", endereco: "Endereço", acessibilidade: "Acessibilidade", contato: "Contato" },
+    temas: { longa: "Longa duração", itinerante: "Itinerante", online: "Online", temporaria: "Temporária" },
     situacao_ativa: "Em exibição",
     situacao_encerrada: "Encerrada"
   },
   en: {
-    titulo: "Football Museum Showcase",
-    busca: "Search exhibition...",
-    vazio: "No exhibitions found",
-    todos: "All types",
-    detalhes: "See details",
-    voltar: "Back",
-    faq: "Frequently asked questions",
-    resultados: "results",
-    tipo_longa: "Long-term",
-    tipo_itinerante: "Traveling",
-    tipo_online: "Online",
-    tipo_temporaria: "Temporary",
+    tituloSite: "Football Museum Showcase",
+    lblBusca: "Search exhibition",
+    placeholderBusca: "Type the exhibition name...",
+    lblCategoria: "Exhibition type",
+    todasCategorias: "All types",
+    btnGratuitos: "On view only",
+    msgVazia: "No exhibitions found",
+    temaLabel: "Type:",
+    situacaoLabel: "Status:",
+    btnVoltar: "Back",
+    resultadoSingular: "result",
+    resultadoPlural: "results",
+    tituloFaq: "Frequently asked questions",
+    subtituloFaq: "Choose a question to see the answer.",
+    faqBotoes: { horario: "Hours", ingresso: "Tickets", gratuidade: "Free admission", endereco: "Address", acessibilidade: "Accessibility", contato: "Contact" },
+    temas: { longa: "Long-term", itinerante: "Traveling", online: "Online", temporaria: "Temporary" },
     situacao_ativa: "On view",
     situacao_encerrada: "Ended"
   },
   zh: {
-    titulo: "足球博物馆展览橱窗",
-    busca: "搜索展览...",
-    vazio: "未找到展览",
-    todos: "所有类型",
-    detalhes: "查看详情",
-    voltar: "返回",
-    faq: "常见问题",
-    resultados: "个结果",
-    tipo_longa: "长期展览",
-    tipo_itinerante: "巡回展览",
-    tipo_online: "线上展览",
-    tipo_temporaria: "临时展览",
+    tituloSite: "足球博物馆展览橱窗",
+    lblBusca: "搜索展览",
+    placeholderBusca: "输入展览名称...",
+    lblCategoria: "展览类型",
+    todasCategorias: "所有类型",
+    btnGratuitos: "仅显示展出中",
+    msgVazia: "未找到展览",
+    temaLabel: "类型：",
+    situacaoLabel: "状态：",
+    btnVoltar: "返回",
+    resultadoSingular: "个结果",
+    resultadoPlural: "个结果",
+    tituloFaq: "常见问题",
+    subtituloFaq: "选择一个问题查看答案。",
+    faqBotoes: { horario: "开放时间", ingresso: "门票", gratuidade: "免费入场", endereco: "地址", acessibilidade: "无障碍", contato: "联系方式" },
+    temas: { longa: "长期展览", itinerante: "巡回展览", online: "线上展览", temporaria: "临时展览" },
     situacao_ativa: "展出中",
     situacao_encerrada: "已结束"
   }
 };
-let idioma = new URLSearchParams(location.search).get("lang") || "pt";
-if (!TEXTOS[idioma]) idioma = "pt";
-const t = chave => TEXTOS[idioma][chave] || TEXTOS.pt[chave];
-const tr = campo => campo[idioma] || campo.pt;
-
-function trocarIdioma(novo) {
-  idioma = novo;
-  document.documentElement.lang = novo === "zh" ? "zh-CN" : novo;
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    el.textContent = t(el.dataset.i18n);
-  });
-  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
-    el.placeholder = t(el.dataset.i18nPlaceholder);
-  });
-  if (typeof renderizarLista === "function") renderizarLista();
-}
-document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll("[data-idioma]").forEach(btn => {
-    btn.addEventListener("click", () => trocarIdioma(btn.dataset.idioma));
-  });
-  trocarIdioma(idioma);
-});
