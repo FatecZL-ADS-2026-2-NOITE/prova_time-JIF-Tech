@@ -425,6 +425,115 @@ select {
     header h1 {
         font-size: 1.65rem;
     }
+    /* Menu principal */
+nav {
+    background-color: var(--cor-secundaria);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0.4rem 1rem;
+}
+
+nav a {
+    display: inline-block;
+    padding: 0.6rem 1rem;
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+nav a:hover {
+    background-color: var(--cor-primaria);
+}
+
+nav a[aria-current="page"] {
+    background-color: var(--cor-destaque);
+    color: var(--cor-primaria);
+}
+
+/* Informações da visita */
+#bloco-visita {
+    background-color: #ffffff;
+    border: 1.5px solid var(--cor-borda);
+    border-left: 4px solid var(--cor-primaria);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+#bloco-visita h2 {
+    color: var(--cor-primaria);
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+#lista-visita {
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+}
+
+/* Página Como fizemos */
+.pagina-texto section {
+    background-color: #ffffff;
+    border: 1.5px solid var(--cor-borda);
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.pagina-texto h2 {
+    color: var(--cor-primaria);
+    font-size: 1.2rem;
+    margin-bottom: 0.6rem;
+}
+
+.pagina-texto p,
+.pagina-texto ul {
+    margin-bottom: 0.6rem;
+}
+
+.pagina-texto ul {
+    padding-left: 1.25rem;
+}
+
+blockquote {
+    border-left: 4px solid var(--cor-primaria);
+    padding-left: 0.75rem;
+    margin: 0.5rem 0;
+    font-style: italic;
+}
+
+.tabela-rolagem {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 480px;
+}
+
+th,
+td {
+    border: 1px solid var(--cor-borda);
+    padding: 0.5rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background-color: var(--cor-destaque);
+    color: var(--cor-primaria);
+}
 
     main {
         padding: 1.5rem;
