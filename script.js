@@ -57,10 +57,7 @@ function normalizarItem(item) {
     tema: item.tipo || item.categoria || "Geral",
     descricao: tr(item.descricao),
     imagem: item.imagem || "img/placeholder.jpg",
-    bairro: tr(item.bairro) || "Museu do Futebol",
-    nota: typeof item.nota === "number" ? item.nota : null,
-    gratuito: typeof item.gratuito === "boolean" ? item.gratuito : true,
-    horario: tr(item.horario) || DADOS_FAQ.horario[idiomaAtual].texto
+    situacao: item.situacao || "ativa"
   };
 }
 
@@ -105,7 +102,7 @@ function somenteGratuitosLigado() {
 function filtrarPontos() {
   const texto = campoBusca.value.toLowerCase().trim();
   const categoria = filtroCategoria.value;
-  const soGratuitos = somenteGratuitosLigado();
+  const soAtivas = somenteGratuitosLigado();
 
   return obterListaDados().filter(function (itemBruto) {
     const item = normalizarItem(itemBruto);
@@ -114,9 +111,9 @@ function filtrarPontos() {
       item.descricao.toLowerCase().includes(texto);
     const passaNaCategoria =
       categoria === "Todas" || categoria === "" || item.tema === categoria;
-    const passaNoGratuito = !soGratuitos || item.gratuito;
+    const passaNaSituacao = !soAtivas || item.situacao === "ativa";
 
-    return passaNaBusca && passaNaCategoria && passaNoGratuito;
+    return passaNaBusca && passaNaCategoria && passaNaSituacao;
   });
 }
 
@@ -128,15 +125,12 @@ function criarCartao(itemBruto) {
   cartao.setAttribute("role", "button");
   cartao.setAttribute("aria-label", item.nome + " - " + traduzirTema(item.tema));
 
-  const notaHtml = item.nota !== null ? "<p>" + t("notaLabel") + " " + item.nota.toFixed(1) + "</p>" : "";
-
   cartao.innerHTML =
     '<img class="cartao-img" src="' + item.imagem + '" alt="' + item.nome + '" loading="lazy">' +
     '<div class="cartao-conteudo">' +
       '<h2>' + item.nome + '</h2>' +
-      '<p>' + traduzirTema(item.tema) + ' · ' + item.bairro + '</p>' +
-      notaHtml +
-      '<span class="cartao-badge">' + (item.gratuito ? t("gratuito") : t("pago")) + '</span>' +
+      '<p>' + traduzirTema(item.tema) + '</p>' +
+      '<span class="cartao-badge">' + t("situacao_" + item.situacao) + '</span>' +
     '</div>';
 
   cartao.addEventListener("click", function () {
@@ -156,19 +150,15 @@ function criarCartao(itemBruto) {
 function mostrarDetalhe(itemBruto) {
   itemDetalheAtual = itemBruto;
   const item = normalizarItem(itemBruto);
-  const notaHtml = item.nota !== null ? '<p><strong>' + t("notaLabel") + '</strong> ' + item.nota.toFixed(1) + '</p>' : "";
-
+  
   detalhe.innerHTML =
     '<img class="detalhe-img" src="' + item.imagem + '" alt="' + item.nome + '">' +
     '<h2>' + item.nome + '</h2>' +
     '<p><strong>' + t("temaLabel") + '</strong> ' + traduzirTema(item.tema) + '</p>' +
-    '<p><strong>' + t("bairroLabel") + '</strong> ' + item.bairro + '</p>' +
-    '<p><strong>' + t("entradaLabel") + '</strong> ' + (item.gratuito ? t("entradaGratuita") : t("entradaPaga")) + '</p>' +
-    notaHtml +
-    '<p><strong>' + t("horarioLabel") + '</strong> ' + item.horario + '</p>' +
+    '<p><strong>' + t("situacaoLabel") + '</strong> ' + t("situacao_" + item.situacao) + '</p>' +
     '<p>' + item.descricao + '</p>' +
     '<button id="btn-voltar" type="button">' + t("btnVoltar") + '</button>';
-
+  
   const btnVoltar = document.querySelector("#btn-voltar");
   btnVoltar.addEventListener("click", fecharDetalhe);
 
@@ -319,6 +309,6 @@ document.addEventListener("keydown", function (e) {
 });
 
 // Inicialização
-atualizarTextosEstaticos();
-popularFiltroTemas();
-atualizarTela(false);
+const langUrl = new URLSearchParams(location.search).get("lang");
+if (["pt", "en", "zh"].includes(langUrl)) idiomaAtual = langUrl;
+mudarIdioma(idiomaAtual);
