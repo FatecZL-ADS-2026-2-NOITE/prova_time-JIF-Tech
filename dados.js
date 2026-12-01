@@ -176,59 +176,41 @@ const EXPOSICOES = [
     imagem: "img/exposicao16.jpg"
   }
 ];
-const FAQ = [
-  {
-    id: 1,
-    pergunta: { pt: "Qual é o horário de funcionamento?", en: "What are the opening hours?", zh: "开放时间是什么时候？" },
-    resposta: {
-      pt: "O museu funciona de terça a domingo, das 9h às 18h, com entrada permitida até as 17h. Na primeira terça-feira de cada mês, o horário vai até as 21h, com entrada até as 20h.",
-      en: "The museum is open Tuesday to Sunday, from 9 a.m. to 6 p.m., with entry allowed until 5 p.m. On the first Tuesday of each month, it stays open until 9 p.m., with entry until 8 p.m.",
-      zh: "博物馆周二至周日 9:00–18:00 开放，17:00 前可入场。每月第一个周二开放至 21:00，20:00 前可入场。"
-    }
+const FONTE_MUSEU = {
+  pt: "Fonte: site oficial do Museu do Futebol. Confira antes da visita.",
+  en: "Source: Museu do Futebol official website. Check before your visit.",
+  zh: "来源：足球博物馆官方网站。参观前请再次确认。"
+};
+
+const DADOS_FAQ = {
+  horario: {
+    pt: { texto: "O museu funciona de terça a domingo, das 9h às 18h, com entrada permitida até as 17h. Na primeira terça-feira de cada mês, o horário vai até as 21h, com entrada até as 20h.", fonte: FONTE_MUSEU.pt },
+    en: { texto: "The museum is open Tuesday to Sunday, from 9 a.m. to 6 p.m., with entry allowed until 5 p.m. On the first Tuesday of each month, it stays open until 9 p.m., with entry until 8 p.m.", fonte: FONTE_MUSEU.en },
+    zh: { texto: "博物馆周二至周日 9:00–18:00 开放，17:00 前可入场。每月第一个周二开放至 21:00，20:00 前可入场。", fonte: FONTE_MUSEU.zh }
   },
-  {
-    id: 2,
-    pergunta: { pt: "Quanto custa o ingresso?", en: "How much is the ticket?", zh: "门票多少钱？" },
-    resposta: {
-      pt: "O ingresso custa R$ 24,00 (inteira) e R$ 12,00 (meia-entrada).",
-      en: "The ticket costs R$ 24.00 (full price) and R$ 12.00 (half price).",
-      zh: "全价票 24 雷亚尔，半价票 12 雷亚尔。"
-    }
+  ingresso: {
+    pt: { texto: "O ingresso custa R$ 24,00 (inteira) e R$ 12,00 (meia-entrada).", fonte: FONTE_MUSEU.pt },
+    en: { texto: "The ticket costs R$ 24.00 (full price) and R$ 12.00 (half price).", fonte: FONTE_MUSEU.en },
+    zh: { texto: "全价票 24 雷亚尔，半价票 12 雷亚尔。", fonte: FONTE_MUSEU.zh }
   },
-  {
-    id: 3,
-    pergunta: { pt: "Quem tem gratuidade?", en: "Who gets free admission?", zh: "哪些人可以免费入场？" },
-    resposta: {
-      pt: "A entrada é gratuita para todos às terças-feiras e para crianças até 7 anos. Existem outras gratuidades, como a de pessoas com deficiência e profissionais da rede pública de ensino. Veja os documentos exigidos na página de ingressos do museu.",
-      en: "Admission is free for everyone on Tuesdays and for children up to 7 years old. Other free admission categories exist, such as people with disabilities and public school professionals. Check the required documents on the museum's tickets page.",
-      zh: "周二所有人免费入场，7岁以下儿童免费。另有其他免费类别，例如残障人士和公立学校教职人员。所需证件请查看博物馆的票务页面。"
-    }
+  gratuidade: {
+    pt: { texto: "A entrada é gratuita para todos às terças-feiras e para crianças até 7 anos. Existem outras gratuidades, como a de pessoas com deficiência e profissionais da rede pública de ensino. Veja os documentos exigidos na página de ingressos do museu.", fonte: FONTE_MUSEU.pt },
+    en: { texto: "Admission is free for everyone on Tuesdays and for children up to 7 years old. Other free admission categories exist, such as people with disabilities and public school professionals. Check the required documents on the museum's tickets page.", fonte: FONTE_MUSEU.en },
+    zh: { texto: "周二所有人免费入场，7岁以下儿童免费。另有其他免费类别，例如残障人士和公立学校教职人员。所需证件请查看博物馆的票务页面。", fonte: FONTE_MUSEU.zh }
   },
-  {
-    id: 4,
-    pergunta: { pt: "Onde fica o museu?", en: "Where is the museum?", zh: "博物馆在哪里？" },
-    resposta: {
-      pt: "Praça Charles Miller, s/n, no Estádio Paulo Machado de Carvalho (Pacaembu), em São Paulo/SP.",
-      en: "Praça Charles Miller, s/n, inside the Paulo Machado de Carvalho Stadium (Pacaembu), in São Paulo, SP.",
-      zh: "地址：圣保罗市帕卡恩布，保罗·马查多·德·卡瓦略体育场内，Praça Charles Miller, s/n。"
-    }
+  endereco: {
+    pt: { texto: "Praça Charles Miller, s/n, no Estádio Paulo Machado de Carvalho (Pacaembu), em São Paulo/SP.", fonte: FONTE_MUSEU.pt },
+    en: { texto: "Praça Charles Miller, s/n, inside the Paulo Machado de Carvalho Stadium (Pacaembu), in São Paulo, SP.", fonte: FONTE_MUSEU.en },
+    zh: { texto: "地址：圣保罗市帕卡恩布，保罗·马查多·德·卡瓦略体育场内，Praça Charles Miller, s/n。", fonte: FONTE_MUSEU.zh }
   },
-  {
-    id: 5,
-    pergunta: { pt: "O museu tem acessibilidade?", en: "Is the museum accessible?", zh: "博物馆有无障碍设施吗？" },
-    resposta: {
-      pt: "Sim. O museu tem uma página de acessibilidade e oferece visitas em Libras. Consulte os detalhes e a programação no site oficial.",
-      en: "Yes. The museum has an accessibility page and offers visits in Libras (Brazilian Sign Language). See details and the schedule on the official website.",
-      zh: "有。博物馆设有无障碍专页，并提供巴西手语（Libras）导览。详情和活动安排请查看官方网站。"
-    }
+  acessibilidade: {
+    pt: { texto: "O museu tem uma página de acessibilidade e oferece visitas em Libras. Consulte os detalhes e a programação no site oficial.", fonte: FONTE_MUSEU.pt },
+    en: { texto: "The museum has an accessibility page and offers visits in Libras (Brazilian Sign Language). See details and the schedule on the official website.", fonte: FONTE_MUSEU.en },
+    zh: { texto: "博物馆设有无障碍专页，并提供巴西手语（Libras）导览。详情和活动安排请查看官方网站。", fonte: FONTE_MUSEU.zh }
   },
-  {
-    id: 6,
-    pergunta: { pt: "Como falar com o museu?", en: "How can I contact the museum?", zh: "如何联系博物馆？" },
-    resposta: {
-      pt: "Telefone (11) 3664-3848 ou e-mail contato@museudofutebol.org.br. O atendimento administrativo é de segunda a sexta, das 9h às 18h.",
-      en: "Phone (11) 3664-3848 or e-mail contato@museudofutebol.org.br. Administrative service is Monday to Friday, 9 a.m. to 6 p.m.",
-      zh: "电话 (11) 3664-3848，或发送邮件至 contato@museudofutebol.org.br。行政服务时间为周一至周五 9:00–18:00。"
-    }
+  contato: {
+    pt: { texto: "Telefone (11) 3664-3848 ou e-mail contato@museudofutebol.org.br. O atendimento administrativo é de segunda a sexta, das 9h às 18h.", fonte: FONTE_MUSEU.pt },
+    en: { texto: "Phone (11) 3664-3848 or e-mail contato@museudofutebol.org.br. Administrative service is Monday to Friday, 9 a.m. to 6 p.m.", fonte: FONTE_MUSEU.en },
+    zh: { texto: "电话 (11) 3664-3848，或发送邮件至 contato@museudofutebol.org.br。行政服务时间为周一至周五 9:00–18:00。", fonte: FONTE_MUSEU.zh }
   }
-];
+};
