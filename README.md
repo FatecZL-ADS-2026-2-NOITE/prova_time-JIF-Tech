@@ -50,6 +50,23 @@ Acrescente um objeto no fim do array `EXPOSICOES`, em `dados.js`, com `id`, `nom
 - Kanban: https://github.com/orgs/FatecZL-ADS-2026-2-NOITE/projects/41
 - Documento: https://docs.google.com/document/d/1Ut9DpwHn3z9C7WzDn2pTbHlPXIBTdKAZv8SlVC_zpjU/edit?tab=t.0#heading=h.5yebqoqzk1s
 
+## Fontes
+
+Conteúdo
+- Museu do Futebol – Exposições (base do `dados.js`): https://museudofutebol.org.br/exposicoes/
+- Museu do Futebol – Site oficial (horário, ingressos, gratuidades, endereço, acessibilidade e contato): https://museudofutebol.org.br/
+- Entrevista por e-mail com Ademir Takara, bibliotecário do museu, concedida a Isabella Tiemi Sasaki Nakadomari em 19/11/2026.
+
+Documentação técnica
+- MDN Web Docs – URLSearchParams: https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams
+- MDN Web Docs – Document.querySelector(): https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector
+- MDN Web Docs – EventTarget.addEventListener(): https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener
+- MDN Web Docs – lang (atributo global): https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/lang
+
+Acessibilidade
+- W3C – Web Content Accessibility Guidelines (WCAG) 2.2: https://www.w3.org/TR/WCAG22/
+- W3C – WAI-ARIA Authoring Practices Guide: https://www.w3.org/WAI/ARIA/apg/
+
 ## Histórico
 
 A versão 1.0 (Desafio 01) foi o Guia de Pontos Turísticos de Mogi das Cruzes. A versão 2.0 troca o tema para o Museu do Futebol e corrige os pontos do feedback do Desafio 01.
