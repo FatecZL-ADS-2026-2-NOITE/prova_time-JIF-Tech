@@ -425,7 +425,12 @@ select {
     header h1 {
         font-size: 1.65rem;
     }
-    /* Menu principal */
+    main {
+        padding: 1.5rem;
+    }
+}
+
+/* Menu principal */
 nav {
     background-color: var(--cor-secundaria);
 }
@@ -533,9 +538,4 @@ td {
 th {
     background-color: var(--cor-destaque);
     color: var(--cor-primaria);
-}
-
-    main {
-        padding: 1.5rem;
-    }
 }
