@@ -52,3 +52,15 @@ let idioma = new URLSearchParams(location.search).get("lang") || "pt";
 if (!TEXTOS[idioma]) idioma = "pt";
 const t = chave => TEXTOS[idioma][chave] || TEXTOS.pt[chave];
 const tr = campo => campo[idioma] || campo.pt;
+
+function trocarIdioma(novo) {
+  idioma = novo;
+  document.documentElement.lang = novo === "zh" ? "zh-CN" : novo;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    el.placeholder = t(el.dataset.i18nPlaceholder);
+  });
+  if (typeof renderizarLista === "function") renderizarLista();
+}
