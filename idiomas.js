@@ -1,6 +1,7 @@
 const TEXTOS_UI = {
   pt: {
     tituloSite: "Vitrine do Museu do Futebol",
+    navVitrine: "Vitrine", navComoFizemos: "Como fizemos", tituloVisita: "Informações da visita",
     lblBusca: "Buscar exposição",
     placeholderBusca: "Digite o nome da exposição...",
     lblCategoria: "Tipo de exposição",
@@ -21,6 +22,7 @@ const TEXTOS_UI = {
   },
   en: {
     tituloSite: "Football Museum Showcase",
+    navVitrine: "Showcase", navComoFizemos: "How we built it", tituloVisita: "Visit information",
     lblBusca: "Search exhibition",
     placeholderBusca: "Type the exhibition name...",
     lblCategoria: "Exhibition type",
@@ -41,6 +43,7 @@ const TEXTOS_UI = {
   },
   zh: {
     tituloSite: "足球博物馆展览橱窗",
+    navVitrine: "展览橱窗", navComoFizemos: "我们是如何完成的", tituloVisita: "参观信息",
     lblBusca: "搜索展览",
     placeholderBusca: "输入展览名称...",
     lblCategoria: "展览类型",
