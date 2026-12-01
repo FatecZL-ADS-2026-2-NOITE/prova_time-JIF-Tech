@@ -48,3 +48,7 @@ const TEXTOS = {
     situacao_encerrada: "已结束"
   }
 };
+let idioma = new URLSearchParams(location.search).get("lang") || "pt";
+if (!TEXTOS[idioma]) idioma = "pt";
+const t = chave => TEXTOS[idioma][chave] || TEXTOS.pt[chave];
+const tr = campo => campo[idioma] || campo.pt;
