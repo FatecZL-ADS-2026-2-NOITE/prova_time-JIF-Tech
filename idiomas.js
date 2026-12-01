@@ -64,3 +64,9 @@ function trocarIdioma(novo) {
   });
   if (typeof renderizarLista === "function") renderizarLista();
 }
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("[data-idioma]").forEach(btn => {
+    btn.addEventListener("click", () => trocarIdioma(btn.dataset.idioma));
+  });
+  trocarIdioma(idioma);
+});
