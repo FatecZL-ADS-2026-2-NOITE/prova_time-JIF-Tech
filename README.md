@@ -1,0 +1,55 @@
+# Vitrine 2.0 – Museu do Futebol (JIF Tech)
+
+Projeto Integrador da Fatec Zona Leste (Análise e Desenvolvimento de Sistemas), prof. Rodrigo dos Santos Faustino.
+
+Site em HTML, CSS e JavaScript puros, sem backend e sem `localStorage`, com as exposições do Museu do Futebol em uma vitrine com busca, filtros, detalhe e perguntas frequentes, em português, inglês e mandarim.
+
+## Cliente
+
+Museu do Futebol (Pacaembu, São Paulo), cliente real. A entrevista foi feita por e-mail em 19/11/2026 com Ademir Takara, bibliotecário do museu, que autorizou o uso das respostas neste trabalho.
+
+## Integrantes e divisão do trabalho
+
+| Integrante | O que fez |
+|---|---|
+| Isabella Tiemi Sasaki Nakadomari | Organização, `dados.js`, `idiomas.js`, traduções para inglês e mandarim, documentação e README |
+| Felipe de Souza França | JavaScript (busca, filtros, detalhe e perguntas frequentes) e CSS |
+| João Vitor Vieira | HTML |
+
+## Como abrir
+
+Abra o arquivo `index.html`, que está na raiz do repositório, com duplo clique. Não precisa de servidor nem de instalação.
+
+## Arquivos
+
+| Arquivo | Para que serve |
+|---|---|
+| `index.html` | Página principal (vitrine) |
+| `como-fizemos.html` | Página que conta o cliente, a entrevista, os requisitos e a equipe |
+| `style.css` | Estilos |
+| `script.js` | Busca, filtros, detalhe, perguntas frequentes e troca de idioma |
+| `dados.js` | Exposições (`EXPOSICOES`) e perguntas frequentes (`DADOS_FAQ`), em pt, en e zh |
+| `idiomas.js` | Textos da interface em pt, en e zh (`TEXTOS_UI`) |
+| `img/` | Imagens das exposições |
+
+## Como adicionar uma exposição
+
+Acrescente um objeto no fim do array `EXPOSICOES`, em `dados.js`, com `id`, `nome`, `tipo`, `situacao`, `descricao` e `imagem`. Ela aparece no site sem mexer em mais nada.
+
+## Funcionalidades
+
+- Informações da visita (horário, ingresso e gratuidades) na tela inicial
+- Busca por nome e filtro por tipo (longa duração, itinerante, temporária e online)
+- Botão "Somente em exibição"
+- Detalhe de cada exposição
+- Perguntas frequentes com botões e respostas fixas (versão simplificada do chat em tempo real sugerido pelo museu)
+- Português, inglês e mandarim
+
+## Organização
+
+- Kanban: https://github.com/orgs/FatecZL-ADS-2026-2-NOITE/projects/41
+- Documento: https://docs.google.com/document/d/1Ut9DpwHn3z9C7WzDn2pTbHlPXIBTdKAZv8SlVC_zpjU/edit?tab=t.0#heading=h.5yebqoqzk1s
+
+## Histórico
+
+A versão 1.0 (Desafio 01) foi o Guia de Pontos Turísticos de Mogi das Cruzes. A versão 2.0 troca o tema para o Museu do Futebol e corrige os pontos do feedback do Desafio 01.
