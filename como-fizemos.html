@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Como fizemos · Vitrine do Museu do Futebol</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header>
+    <div class="header-container">
+      <h1>Como fizemos</h1>
+    </div>
+  </header>
+
+  <nav aria-label="Menu principal">
+    <ul>
+      <li><a href="index.html">Vitrine</a></li>
+      <li><a href="como-fizemos.html" aria-current="page">Como fizemos</a></li>
+    </ul>
+  </nav>
+
+  <main id="conteudo" class="pagina-texto">
+    <section id="cliente" aria-labelledby="t-cliente">
+      <h2 id="t-cliente">O cliente e o problema</h2>
+      <p>O cliente é o <strong>Museu do Futebol</strong>, no estádio do Pacaembu, em São Paulo. É um cliente real: conversamos com Ademir Takara, bibliotecário do museu.</p>
+      <p>O problema: os visitantes mandam por e-mail e pelas redes sociais perguntas básicas, como endereço, horário, ingresso e gratuidades, e o museu ainda não tinha o site em mandarim, idioma de muitos visitantes recentes.</p>
+    </section>
+
+    <section id="entrevista" aria-labelledby="t-entrevista">
+      <h2 id="t-entrevista">Como foi a entrevista</h2>
+      <p>A entrevista foi feita por e-mail em 19 de novembro de 2026, conduzida por Isabella, com sete perguntas. O entrevistado autorizou o uso das respostas neste trabalho.</p>
+      <p>Frases dele que mudaram o projeto:</p>
+      <blockquote>“Essencialmente horário de funcionamento, valor do ingresso e gratuidades.”</blockquote>
+      <p>Por isso o horário, o ingresso e as gratuidades ficam em destaque no topo da vitrine.</p>
+      <blockquote>“O site ainda não possui a versão em mandarim.”</blockquote>
+      <p>Por isso o site tem português, inglês e mandarim.</p>
+      <blockquote>“Talvez um sistema de informação on-line estilo chat em tempo real.”</blockquote>
+      <p>Um chat em tempo real precisaria de servidor, então criamos perguntas frequentes com botões e respostas fixas.</p>
+    </section>
+
+    <section id="requisitos" aria-labelledby="t-requisitos">
+      <h2 id="t-requisitos">Requisitos e as telas que os atendem</h2>
+      <div class="tabela-rolagem">
+        <table>
+          <thead>
+            <tr><th scope="col">Requisito</th><th scope="col">Tela do site</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>RF01 · Horário, ingresso e gratuidades em destaque</td><td><a href="index.html#bloco-visita">Informações da visita</a></td></tr>
+            <tr><td>RF02 · Ver o detalhe de uma exposição</td><td><a href="index.html#lista">Lista de exposições (clique em um cartão)</a></td></tr>
+            <tr><td>RF03 · Filtrar por tipo e situação</td><td><a href="index.html#filtro-categoria">Filtros</a></td></tr>
+            <tr><td>RF04 · Perguntas frequentes</td><td><a href="index.html#titulo-faq">Perguntas frequentes</a></td></tr>
+            <tr><td>RF05 · Buscar exposição por nome</td><td><a href="index.html#campo-busca">Campo de busca</a></td></tr>
+            <tr><td>RNF01 · Português, inglês e mandarim</td><td><a href="index.html#titulo-site">Botões PT, EN e 中文</a></td></tr>
+            <tr><td>RNF02 · Funciona a 400 px e a 1280 px</td><td><a href="index.html">Vitrine</a></td></tr>
+            <tr><td>RNF03 · Acessível</td><td><a href="index.html">Vitrine (teclado, texto alternativo, contraste)</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="equipe" aria-labelledby="t-equipe">
+      <h2 id="t-equipe">Quem somos e o que cada um fez</h2>
+      <p>Somos o time JIF Tech, da Fatec Zona Leste.</p>
+      <ul>
+        <li><strong>Isabella Tiemi Sasaki Nakadomari:</strong> organização, <code>dados.js</code>, <code>idiomas.js</code>, traduções para inglês e mandarim e documentação.</li>
+        <li><strong>Felipe de Souza França:</strong> JavaScript (busca, filtros, detalhe e perguntas frequentes) e CSS.</li>
+        <li><strong>João Vitor Vieira:</strong> HTML.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Museu do Futebol</p>
+    <p>Praça Charles Miller, s/n – Estádio do Pacaembu, São Paulo/SP</p>
+    <p>Projeto Integrador · Fatec Zona Leste · JIF Tech</p>
+  </footer>
+</body>
+</html>
