@@ -49,6 +49,7 @@ Acrescente um objeto no fim do array `EXPOSICOES`, em `dados.js`, com `id`, `nom
 
 - Kanban: https://github.com/orgs/FatecZL-ADS-2026-2-NOITE/projects/41
 - Documento: https://drive.google.com/file/d/1P2b_q_EUE3P-Z6EOKiJ_8enRDpCMzZ3o/view?usp=drivesdk
+(OBS: O documento está em pdf pois o arquivo referido não foi encontrado, mesmo após muita procura)
 
 ## Fontes
 
